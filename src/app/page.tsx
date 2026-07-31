@@ -1,4 +1,12 @@
 import Header from "@/components/Header";
+import ProductCard from "@/components/ProductCard";
+import type { Product } from "@/types/product";
+const products: Product[] = [   
+  { name: "Premium Sneakers", price: 45000 },
+  { name: "Designer Shirt", price: 25000 },
+  { name: "Leather Bag", price: 35000 },
+  { name: "Classic Watch", price: 55000 },
+];
 
 export default function Home() {
   return (
@@ -6,28 +14,19 @@ export default function Home() {
       <Header />
 
       <main className="min-h-screen bg-gray-50">
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500 sm:text-sm">
-            Shop local. Buy with confidence.
-          </p>
-
-          <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
-            Discover products from trusted vendors across West Africa.
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <h1 className="text-3xl font-bold text-gray-900">
+            Featured Products
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">
-            Shop products, discover local businesses, and buy with confidence
-            through VENDoRA.
-          </p>
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <button className="rounded-lg bg-black px-6 py-3 font-medium text-white">
-              Start shopping
-            </button>
-
-            <button className="rounded-lg border border-gray-300 bg-white px-6 py-3 font-medium">
-              Become a vendor
-            </button>
+          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+            {products.map((product) => (
+              <ProductCard
+                key={product.name}
+                name={product.name}
+                price={product.price}
+              />
+            ))}
           </div>
         </section>
       </main>
